@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 合併線上工具｜免上傳、免註冊</title><meta name="description" content="多個 PDF 在瀏覽器本機合併成一個，檔案不上傳，可拖放排序。">
+<meta property="og:title" content="PDF 合併線上工具｜免上傳、免註冊"><meta property="og:description" content="多個 PDF 在瀏覽器本機合併成一個，檔案不上傳，可拖放排序。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header><a class="brand" href="../../">ur<b>-</b>channel</a>
+<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<main><span class="stamp">本機處理</span><h1>PDF 合併</h1>
+<p class="lede">把多個 PDF 併成一個檔案，順序可調整。</p>
+<div class="drop" id="drop"><p><strong>把 PDF 拖進來</strong>，或點這裡選檔案</p><p>可多選，檔案不上傳</p></div>
+<input type="file" id="file" accept="application/pdf" multiple hidden>
+<ul class="files" id="list"></ul><p class="msg" id="msg"></p>
+<button id="go" disabled>合併並下載</button>
+<h2>怎麼用</h2><ol><li>拖入或選取兩個以上的 PDF。</li><li>用 ↑ ↓ 調整順序，不要的按移除。</li><li>按「合併並下載」，新檔案直接存到你的裝置。</li></ol>
+<div class="note"><strong>檔案不上傳。</strong>處理全程在你的瀏覽器裡完成，檔案不會送到任何伺服器。關掉頁面，檔案就跟著消失。</div>
+<h2>常見問題</h2><p><strong>有頁數或檔案大小上限嗎？</strong>沒有站方上限，實際受你的裝置記憶體限制；很大的檔案建議分批合併。</p>
+<p><strong>加密的 PDF 可以嗎？</strong>有開啟密碼的檔案無法處理，請先解除密碼再合併。</p>
+<p class="rel">相關工具：<a href="../split/">PDF 分割</a><a href="../images-to-pdf/">圖片轉 PDF</a></p>
+<script src="../../assets/vendor/pdf-lib.min.js"></script>
+<script>
+const files=[];const list=document.getElementById('list'),msg=document.getElementById('msg'),go=document.getElementById('go');
+const drop=document.getElementById('drop'),input=document.getElementById('file');
+drop.onclick=()=>input.click();
+['dragover','dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.toggle('over',e==='dragover');
+if(e==='drop')add(ev.dataTransfer.files)}));
+input.onchange=()=>{add(input.files);input.value=''};
+function add(fs){for(const f of fs)if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'))files.push(f);render()}
+function render(){list.innerHTML='';files.forEach((f,i)=>{const li=document.createElement('li');
+li.innerHTML='<span></span><span class="ops"><button data-a="up">↑</button> <button data-a="dn">↓</button> <button data-a="rm">移除</button></span>';
+li.firstChild.textContent=(i+1)+'. '+f.name+'（'+(f.size/1048576).toFixed(2)+' MB）';
+li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+if(a==='rm')files.splice(i,1);if(a==='up'&&i>0)[files[i-1],files[i]]=[files[i],files[i-1]];
+if(a==='dn'&&i<files.length-1)[files[i+1],files[i]]=[files[i],files[i+1]];render()});
+list.appendChild(li)});go.disabled=files.length<2;msg.textContent=files.length===1?'再加一個 PDF 就能合併。':'';msg.className='msg'}
+go.onclick=async()=>{go.disabled=true;msg.className='msg';msg.textContent='合併中…';
+try{const out=await PDFLib.PDFDocument.create();
+for(const f of files){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}
+const bytes=await out.save();const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download='merged.pdf';a.click();
+msg.className='msg ok';msg.textContent='完成，已下載 merged.pdf（共 '+out.getPageCount()+' 頁）。'}
+catch(e){msg.className='msg err';msg.textContent='合併失敗：檔案可能有密碼或已損壞。'}
+go.disabled=files.length<2};
+</script></main>
+<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</body></html>

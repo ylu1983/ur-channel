@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貪食蛇｜線上小遊戲</title><meta name="description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。">
+<meta property="og:title" content="貪食蛇｜線上小遊戲"><meta property="og:description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header><a class="brand" href="../../">ur<b>-</b>channel</a>
+<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<main><span class="stamp">街機</span><h1>貪食蛇</h1><p class="lede">方向鍵、WASD、滑動或下方按鈕控制，吃到紅點變長。</p>
+<div class="score">分數 <span id="sc">0</span>　最高 <span id="best">0</span></div>
+<canvas class="game" id="cv" width="400" height="400"></canvas>
+<p style="text-align:center"><button id="start">開始</button></p>
+<div class="pad"><span></span><button data-d="up">↑</button><span></span>
+<button data-d="left">←</button><button data-d="down">↓</button><button data-d="right">→</button></div>
+<h2>玩法</h2><p>撞牆或撞到自己就結束。分數越高速度越快，最高分存在你的裝置。</p>
+<p class="rel">其他遊戲：<a href="../memory/">記憶翻牌</a><a href="../reaction/">反應速度測試</a></p>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),N=20,S=20;
+let snake,dir,next,food,score,timer=null;
+const bestEl=document.getElementById('best'),scEl=document.getElementById('sc');
+bestEl.textContent=localStorage.getItem('snake-best')||0;
+function place(){do{food=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(snake.some(p=>p[0]===food[0]&&p[1]===food[1]))}
+function draw(){ctx.fillStyle='#141412';ctx.fillRect(0,0,400,400);
+ctx.fillStyle='#c0392b';ctx.fillRect(food[0]*S+2,food[1]*S+2,S-4,S-4);
+snake.forEach((p,i)=>{ctx.fillStyle=i?'#e8e4d8':'#f5c542';ctx.fillRect(p[0]*S+1,p[1]*S+1,S-2,S-2)})}
+function step(){dir=next;const h=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
+if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||snake.some(p=>p[0]===h[0]&&p[1]===h[1])){clearInterval(timer);timer=null;
+if(score>+(localStorage.getItem('snake-best')||0)){localStorage.setItem('snake-best',score);bestEl.textContent=score}
+document.getElementById('start').textContent='再玩一次（'+score+' 分）';return}
+snake.unshift(h);
+if(h[0]===food[0]&&h[1]===food[1]){score+=10;scEl.textContent=score;place();
+clearInterval(timer);timer=setInterval(step,Math.max(70,160-score/2))}else snake.pop();draw()}
+function start(){snake=[[10,10],[9,10],[8,10]];dir=next=[1,0];score=0;scEl.textContent=0;place();draw();
+clearInterval(timer);timer=setInterval(step,160);document.getElementById('start').textContent='重新開始'}
+document.getElementById('start').onclick=start;
+const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function setDir(d){const v=DIRS[d];if(v&&!(v[0]===-dir[0]&&v[1]===-dir[1]))next=v}
+addEventListener('keydown',e=>{const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+if(m[e.key]){e.preventDefault();setDir(m[e.key])}});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>setDir(b.dataset.d));
+let tx,ty;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?'right':'left');else setDir(dy>0?'down':'up')});
+snake=[[10,10],[9,10],[8,10]];food=[14,10];draw();
+</script></main>
+<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反應速度測試｜測你的毫秒反應</title><meta name="description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。">
+<meta property="og:title" content="反應速度測試｜測你的毫秒反應"><meta property="og:description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header><a class="brand" href="../../">ur<b>-</b>channel</a>
+<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<main><span class="stamp">街機</span><h1>反應速度測試</h1><p class="lede">等畫面變綠，立刻點下去。太早點會重來。</p>
+<div class="score">最佳 <span id="best">—</span> ms</div>
+<div id="react">點這裡開始</div>
+<p class="msg" id="msg" style="text-align:center"></p>
+<h2>怎麼測</h2><p>點開始後畫面變紅等待，隨機 1.5–4.5 秒後變綠，變綠瞬間點下去就是你的反應時間。一般人約 200–300 毫秒。</p>
+<p class="rel">其他遊戲：<a href="../snake/">貪食蛇</a><a href="../memory/">記憶翻牌</a></p>
+<script>
+const box=document.getElementById('react'),msg=document.getElementById('msg'),bestEl=document.getElementById('best');
+let state='idle',t0=0,timer=null;
+bestEl.textContent=localStorage.getItem('reaction-best')||'—';
+box.onclick=()=>{
+if(state==='idle'||state==='done'){state='wait';box.style.background='#c0392b';box.textContent='等綠色…';msg.textContent='';
+timer=setTimeout(()=>{state='go';t0=performance.now();box.style.background='#1e7a3c';box.textContent='點！'},1500+Math.random()*3000)}
+else if(state==='wait'){clearTimeout(timer);state='idle';box.style.background='#2b6cb0';box.textContent='太早了，點這裡再試'}
+else if(state==='go'){const ms=Math.round(performance.now()-t0);state='done';
+box.style.background='#2b6cb0';box.textContent=ms+' ms，點這裡再測一次';
+const best=+(localStorage.getItem('reaction-best')||0);
+if(!best||ms<best){localStorage.setItem('reaction-best',ms);bestEl.textContent=ms;msg.className='msg ok';msg.textContent='新紀錄！'}else msg.textContent=''}};
+</script></main>
+<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</body></html>

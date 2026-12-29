@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記憶翻牌｜線上小遊戲</title><meta name="description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。">
+<meta property="og:title" content="記憶翻牌｜線上小遊戲"><meta property="og:description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header><a class="brand" href="../../">ur<b>-</b>channel</a>
+<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<main><span class="stamp">街機</span><h1>記憶翻牌</h1><p class="lede">翻出兩張相同圖案配對，八組全配完，用越少步越好。</p>
+<div class="score">步數 <span id="steps">0</span>　時間 <span id="time">0</span> 秒　最佳 <span id="best">—</span></div>
+<div class="cards" id="board"></div>
+<p style="text-align:center"><button id="start">重新洗牌</button></p>
+<p class="msg" id="msg" style="text-align:center"></p>
+<h2>玩法</h2><p>一次翻兩張，相同就留下，不同會蓋回去。最佳步數存在你的裝置。</p>
+<p class="rel">其他遊戲：<a href="../snake/">貪食蛇</a><a href="../reaction/">反應速度測試</a></p>
+<script>
+const ICONS=['★','●','▲','◆','♥','♠','✿','☀'];let open=[],done=0,steps=0,t0=null,timer=null,lock=false;
+const board=document.getElementById('board'),msg=document.getElementById('msg');
+const bestEl=document.getElementById('best');bestEl.textContent=localStorage.getItem('memory-best')||'—';
+function start(){const deck=[...ICONS,...ICONS].sort(()=>Math.random()-.5);
+board.innerHTML='';open=[];done=0;steps=0;t0=null;lock=false;msg.textContent='';
+document.getElementById('steps').textContent=0;document.getElementById('time').textContent=0;clearInterval(timer);
+deck.forEach(icon=>{const b=document.createElement('button');b.className='card';b.textContent='?';b.dataset.icon=icon;
+b.onclick=()=>flip(b);board.appendChild(b)})}
+function flip(b){if(lock||b.classList.contains('open')||b.classList.contains('done'))return;
+if(!t0){t0=Date.now();timer=setInterval(()=>document.getElementById('time').textContent=Math.floor((Date.now()-t0)/1000),500)}
+b.classList.add('open');b.textContent=b.dataset.icon;open.push(b);
+if(open.length===2){steps++;document.getElementById('steps').textContent=steps;lock=true;
+const[a,c]=open;open=[];
+if(a.dataset.icon===c.dataset.icon){a.classList.add('done');c.classList.add('done');done++;lock=false;
+if(done===8){clearInterval(timer);const sec=Math.floor((Date.now()-t0)/1000);
+msg.className='msg ok';msg.textContent='完成！'+steps+' 步、'+sec+' 秒。';
+const best=+(localStorage.getItem('memory-best')||0);
+if(!best||steps<best){localStorage.setItem('memory-best',steps);bestEl.textContent=steps}}
+}else setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');a.textContent='?';c.textContent='?';lock=false},700)}}
+document.getElementById('start').onclick=start;start();
+</script></main>
+<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</body></html>

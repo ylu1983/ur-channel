@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖片轉 PDF｜JPG／PNG 免上傳轉換</title><meta name="description" content="多張 JPG／PNG 在瀏覽器本機排成一份 PDF，檔案不上傳。">
+<meta property="og:title" content="圖片轉 PDF｜JPG／PNG 免上傳轉換"><meta property="og:description" content="多張 JPG／PNG 在瀏覽器本機排成一份 PDF，檔案不上傳。"><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/site.css"></head><body>
+<header><a class="brand" href="../../">ur<b>-</b>channel</a>
+<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<main><span class="stamp">本機處理</span><h1>圖片轉 PDF</h1>
+<p class="lede">把 JPG／PNG 圖片排成一份 PDF，一頁一張。</p>
+<div class="drop" id="drop"><p><strong>把圖片拖進來</strong>，或點這裡選檔案</p><p>JPG／PNG 可多選，檔案不上傳</p></div>
+<input type="file" id="file" accept="image/jpeg,image/png" multiple hidden>
+<ul class="files" id="list"></ul><p class="msg" id="msg"></p>
+<button id="go" disabled>轉成 PDF 並下載</button>
+<h2>怎麼用</h2><ol><li>拖入或選取圖片。</li><li>用 ↑ ↓ 調整頁面順序。</li><li>按「轉成 PDF 並下載」，每張圖一頁、依原比例置中。</li></ol>
+<div class="note"><strong>檔案不上傳。</strong>處理全程在你的瀏覽器裡完成，檔案不會送到任何伺服器。關掉頁面，檔案就跟著消失。</div>
+<h2>常見問題</h2><p><strong>支援哪些格式？</strong>JPG 與 PNG。HEIC 請先轉成 JPG 再使用。</p>
+<p class="rel">相關工具：<a href="../merge/">PDF 合併</a><a href="../split/">PDF 分割</a></p>
+<script src="../../assets/vendor/pdf-lib.min.js"></script>
+<script>
+const files=[];const list=document.getElementById('list'),msg=document.getElementById('msg'),go=document.getElementById('go');
+const drop=document.getElementById('drop'),input=document.getElementById('file');
+drop.onclick=()=>input.click();
+['dragover','dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.toggle('over',e==='dragover');
+if(e==='drop')add(ev.dataTransfer.files)}));
+input.onchange=()=>{add(input.files);input.value=''};
+function add(fs){for(const f of fs)if(['image/jpeg','image/png'].includes(f.type))files.push(f);render()}
+function render(){list.innerHTML='';files.forEach((f,i)=>{const li=document.createElement('li');
+li.innerHTML='<span></span><span class="ops"><button data-a="up">↑</button> <button data-a="dn">↓</button> <button data-a="rm">移除</button></span>';
+li.firstChild.textContent=(i+1)+'. '+f.name;
+li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+if(a==='rm')files.splice(i,1);if(a==='up'&&i>0)[files[i-1],files[i]]=[files[i],files[i-1]];
+if(a==='dn'&&i<files.length-1)[files[i+1],files[i]]=[files[i],files[i+1]];render()});
+list.appendChild(li)});go.disabled=!files.length}
+go.onclick=async()=>{go.disabled=true;msg.className='msg';msg.textContent='轉換中…';
+try{const out=await PDFLib.PDFDocument.create();
+for(const f of files){const buf=await f.arrayBuffer();
+const img=f.type==='image/png'?await out.embedPng(buf):await out.embedJpg(buf);
+const page=out.addPage([595.28,841.89]);const s=Math.min(555.28/img.width,801.89/img.height);
+const w=img.width*s,h=img.height*s;page.drawImage(img,{x:(595.28-w)/2,y:(841.89-h)/2,width:w,height:h})}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));
+a.download='images.pdf';a.click();msg.className='msg ok';msg.textContent='完成，已下載 images.pdf（'+files.length+' 頁）。'}
+catch(e){msg.className='msg err';msg.textContent='轉換失敗：有圖片讀不到，請移除後再試。'}
+go.disabled=!files.length};
+</script></main>
+<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</body></html>
