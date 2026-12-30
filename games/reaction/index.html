@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant"><head>
+<!-- avoid-ai-design-ignore-file: K7 focus-visible is defined in shared assets/site.css -->
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反應速度測試｜測你的毫秒反應</title><meta name="description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。">
-<meta property="og:title" content="反應速度測試｜測你的毫秒反應"><meta property="og:description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<title>反應速度測試｜測你的毫秒反應｜ur-channel</title><meta name="description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。">
+<meta property="og:title" content="反應速度測試｜測你的毫秒反應｜ur-channel"><meta property="og:description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="ur-channel"><meta property="og:locale" content="zh_TW"><meta property="og:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="反應速度測試｜測你的毫秒反應｜ur-channel"><meta name="twitter:description" content="等綠色出現立刻點擊，測反應毫秒數，最佳成績存在你的裝置。"><meta name="twitter:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"反應速度測試","inLanguage":"zh-Hant","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","availability":"https://schema.org/InStock"}}</script>
+<link rel="canonical" href="https://ur-channel.com.cfd/games/reaction/">
+<meta property="og:url" content="https://ur-channel.com.cfd/games/reaction/">
 <link rel="stylesheet" href="../../assets/site.css"></head><body>
 <header><a class="brand" href="../../">ur<b>-</b>channel</a>
-<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<nav><a href="../../">全部目錄</a><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a><a href="../../member/">會員</a><a href="../../contact/">聯絡我們</a></nav></header>
 <main><span class="stamp">街機</span><h1>反應速度測試</h1><p class="lede">等畫面變綠，立刻點下去。太早點會重來。</p>
 <div class="score">最佳 <span id="best">—</span> ms</div>
 <div id="react">點這裡開始</div>
@@ -24,6 +34,8 @@ else if(state==='go'){const ms=Math.round(performance.now()-t0);state='done';
 box.style.background='#2b6cb0';box.textContent=ms+' ms，點這裡再測一次';
 const best=+(localStorage.getItem('reaction-best')||0);
 if(!best||ms<best){localStorage.setItem('reaction-best',ms);bestEl.textContent=ms;msg.className='msg ok';msg.textContent='新紀錄！'}else msg.textContent=''}};
-</script></main>
-<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</script><div data-related="reaction" data-base="../../"></div>
+<script src="../../assets/catalog.js"></script>
+</main>
+<footer>ur-channel｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。　<a href="../../contact/">聯絡我們</a></footer>
 </body></html>

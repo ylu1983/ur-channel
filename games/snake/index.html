@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant"><head>
+<!-- avoid-ai-design-ignore-file: K7 focus-visible is defined in shared assets/site.css -->
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>貪食蛇｜線上小遊戲</title><meta name="description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。">
-<meta property="og:title" content="貪食蛇｜線上小遊戲"><meta property="og:description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。"><meta property="og:type" content="website">
+<title>貪食蛇｜線上小遊戲｜ur-channel</title><meta name="description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。">
+<meta property="og:title" content="貪食蛇｜線上小遊戲｜ur-channel"><meta property="og:description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。"><meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="ur-channel"><meta property="og:locale" content="zh_TW"><meta property="og:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="貪食蛇｜線上小遊戲｜ur-channel"><meta name="twitter:description" content="經典貪食蛇，鍵盤、滑動、觸控按鈕都能玩，最高分存在你的裝置。"><meta name="twitter:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"貪食蛇","inLanguage":"zh-Hant","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","availability":"https://schema.org/InStock"}}</script>
+<link rel="canonical" href="https://ur-channel.com.cfd/games/snake/">
+<meta property="og:url" content="https://ur-channel.com.cfd/games/snake/">
 <link rel="stylesheet" href="../../assets/site.css"></head><body>
 <header><a class="brand" href="../../">ur<b>-</b>channel</a>
-<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<nav><a href="../../">全部目錄</a><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a><a href="../../member/">會員</a><a href="../../contact/">聯絡我們</a></nav></header>
 <main><span class="stamp">街機</span><h1>貪食蛇</h1><p class="lede">方向鍵、WASD、滑動或下方按鈕控制，吃到紅點變長。</p>
 <div class="score">分數 <span id="sc">0</span>　最高 <span id="best">0</span></div>
 <canvas class="game" id="cv" width="400" height="400"></canvas>
@@ -42,6 +52,8 @@ let tx,ty;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touc
 cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
 if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?'right':'left');else setDir(dy>0?'down':'up')});
 snake=[[10,10],[9,10],[8,10]];food=[14,10];draw();
-</script></main>
-<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</script><div data-related="snake" data-base="../../"></div>
+<script src="../../assets/catalog.js"></script>
+</main>
+<footer>ur-channel｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。　<a href="../../contact/">聯絡我們</a></footer>
 </body></html>

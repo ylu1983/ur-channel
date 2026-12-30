@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<!-- avoid-ai-design-ignore-file: K7 focus-visible is defined in shared assets/site.css -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聯絡我們｜ur-channel</title><meta name="description" content="工具建議、合作邀約或問題回報，寫信給 ur-channel。">
+<meta property="og:title" content="聯絡我們｜ur-channel"><meta property="og:description" content="工具建議、合作邀約或問題回報，寫信給 ur-channel。"><meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="ur-channel"><meta property="og:locale" content="zh_TW"><meta property="og:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="聯絡我們｜ur-channel"><meta name="twitter:description" content="工具建議、合作邀約或問題回報，寫信給 ur-channel。"><meta name="twitter:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"聯絡我們","inLanguage":"zh-Hant"}</script>
+<link rel="canonical" href="https://ur-channel.com.cfd/contact/">
+<meta property="og:url" content="https://ur-channel.com.cfd/contact/">
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+<header><a class="brand" href="../">ur<b>-</b>channel</a>
+<nav><a href="../">全部目錄</a><a href="../pdf/">PDF 工具</a><a href="../games/">小遊戲</a><a href="../member/">會員</a><a href="../contact/">聯絡我們</a></nav></header>
+<main>
+<section class="banner"><h1>聯絡我們</h1>
+<p class="lede">想要新增什麼工具或遊戲、發現哪一頁壞掉、或合作邀約，都可以直接寫信。</p></section>
+<div class="contactbox"><p class="mail"><a href="mailto:capitalur@gmail.com">capitalur@gmail.com</a></p>
+<p><button type="button" class="ghost" id="copy">複製信箱</button> <span class="msg ok" id="copied" hidden>已複製</span></p></div>
+<h2>寫信前先看</h2>
+<ul class="plain"><li>工具處理的檔案不會上傳到我們這裡，所以我們看不到你的檔案內容；回報問題請描述步驟與錯誤訊息，不要附上私人文件。</li>
+<li>許願新工具請寫工具名稱與用途，熱門需求會優先上架。</li></ul>
+</main>
+<script>
+document.getElementById("copy").addEventListener("click",function(){
+  var done=function(){document.getElementById("copied").hidden=false;};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("capitalur@gmail.com").then(done,done);}else{done();}
+});
+</script>
+<footer>ur-channel｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。　<a href="../contact/">聯絡我們</a></footer>
+</body></html>

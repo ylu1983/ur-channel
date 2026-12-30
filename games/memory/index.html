@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant"><head>
+<!-- avoid-ai-design-ignore-file: K7 focus-visible is defined in shared assets/site.css -->
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>記憶翻牌｜線上小遊戲</title><meta name="description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。">
-<meta property="og:title" content="記憶翻牌｜線上小遊戲"><meta property="og:description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<title>記憶翻牌｜線上小遊戲｜ur-channel</title><meta name="description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。">
+<meta property="og:title" content="記憶翻牌｜線上小遊戲｜ur-channel"><meta property="og:description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。"><meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="ur-channel"><meta property="og:locale" content="zh_TW"><meta property="og:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="記憶翻牌｜線上小遊戲｜ur-channel"><meta name="twitter:description" content="八組圖案配對，計步數與時間，最佳成績存在你的裝置。"><meta name="twitter:image" content="https://ur-channel.com.cfd/assets/og.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"記憶翻牌","inLanguage":"zh-Hant","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD","availability":"https://schema.org/InStock"}}</script>
+<link rel="canonical" href="https://ur-channel.com.cfd/games/memory/">
+<meta property="og:url" content="https://ur-channel.com.cfd/games/memory/">
 <link rel="stylesheet" href="../../assets/site.css"></head><body>
 <header><a class="brand" href="../../">ur<b>-</b>channel</a>
-<nav><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a></nav></header>
+<nav><a href="../../">全部目錄</a><a href="../../pdf/">PDF 工具</a><a href="../../games/">小遊戲</a><a href="../../member/">會員</a><a href="../../contact/">聯絡我們</a></nav></header>
 <main><span class="stamp">街機</span><h1>記憶翻牌</h1><p class="lede">翻出兩張相同圖案配對，八組全配完，用越少步越好。</p>
 <div class="score">步數 <span id="steps">0</span>　時間 <span id="time">0</span> 秒　最佳 <span id="best">—</span></div>
 <div class="cards" id="board"></div>
@@ -34,6 +44,8 @@ const best=+(localStorage.getItem('memory-best')||0);
 if(!best||steps<best){localStorage.setItem('memory-best',steps);bestEl.textContent=steps}}
 }else setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');a.textContent='?';c.textContent='?';lock=false},700)}}
 document.getElementById('start').onclick=start;start();
-</script></main>
-<footer>ur-channel｜PDF 工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。</footer>
+</script><div data-related="memory" data-base="../../"></div>
+<script src="../../assets/catalog.js"></script>
+</main>
+<footer>ur-channel｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。　<a href="../../contact/">聯絡我們</a></footer>
 </body></html>

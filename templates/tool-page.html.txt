@@ -1,0 +1,17 @@
+新增工具/遊戲步驟（目標 200-400 項，流程固定）：
+1. 複製一個同類現有頁面資料夾，改名為新 slug，例如 image/resize/index.html
+   （分類 slug：pdf / image / text / calc / dev / life / games；新分類先在 assets/catalog.js 的 categories 加一筆）
+2. 改該頁 title / description / h1 / lede 與工具本體；相對路徑深度照原頁（../../assets/...）
+3. 頁尾保留：<div data-related="新id" data-base="../../"></div>
+   <script src="../../assets/catalog.js"></script>（相關推薦自動產生，不用手寫）
+4. 在 assets/catalog.js 的 items 加一筆：
+   {id:"image-resize", title:"圖片縮放", desc:"一句話說明", href:"image/resize/", cat:"image",
+    type:"tool", featured:0, added:"YYYY-MM-DD", tags:["縮放"], keywords:"resize 英文別名"}
+   首頁、分類篩選、搜尋、相關推薦會自動出現，不用改其他頁。
+5. 跑 node scripts/check-catalog.mjs，通過再打包/部署。
+6. 免費/付費/會員欄位（catalog 每筆必填）：pricing:"free"|"freemium"|"paid"、
+   access:"public"|"member"|"pro"、price:null 或 {amount:199,currency:"TWD",period:"month"}。
+   付費工具頁要同步改 JSON-LD offers 價格與 isAccessibleForFree，並在頁面講明價格/週期。
+   注意：前端欄位只是標示，登入/金流/權限必須在後端驗，不能只靠 catalog 擋。
+7. SEO：新頁 head 照現有頁面帶 title/description/OG/Twitter/JSON-LD/favicon；
+   跑 node scripts/build-seo.mjs 更新 sitemap（正式網域定案後帶網域參數重跑寫 canonical）。
