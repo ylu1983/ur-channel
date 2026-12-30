@@ -12,6 +12,8 @@ const cats = new Set(categories.map(c => c.id));
 const PRICING = new Set(["free", "freemium", "paid"]);
 const ACCESS = new Set(["public", "member", "pro"]);
 const PERIOD = new Set(["month", "year", "once"]);
+const STATUS = new Set(["live", "beta", "coming_soon"]);
+const ICONS = new Set(["merge", "split", "image", "snake", "memory", "reaction", "generic"]);
 const seen = new Set(), seenHref = new Set(); let bad = 0;
 const sitemap = existsSync(join(root, "sitemap.xml")) ? readFileSync(join(root, "sitemap.xml"), "utf8") : "";
 if (!sitemap) { console.error("缺 sitemap.xml，先跑 node scripts/build-seo.mjs"); bad++; }
@@ -32,6 +34,15 @@ for (const it of items) {
     console.error("price 格式不對 {amount>0,currency,period:month/year/once}:", it.id, it.price); bad++;
   }
   if (it.access === "pro" && it.pricing === "free") { console.error("付費會員限定不能是免費 pricing:", it.id); bad++; }
+  // 預留欄位：圖示/熱門/狀態/權限/額度/試用/金流代號
+  if (!ICONS.has(it.icon)) { console.error("icon 不合法:", it.id, it.icon); bad++; }
+  if (typeof it.hot !== "boolean") { console.error("hot 應為 boolean:", it.id); bad++; }
+  if (!STATUS.has(it.status)) { console.error("status 不合法（live/beta/coming_soon）:", it.id, it.status); bad++; }
+  if (!(it.entitlement === null || (typeof it.entitlement === "string" && it.entitlement))) { console.error("entitlement 應為 null 或字串:", it.id); bad++; }
+  if (!it.limits || ["free","member","pro"].some(k => !(k in it.limits) || !(it.limits[k] === null || typeof it.limits[k] === "string"))) { console.error("limits 應為 {free,member,pro} 字串或 null:", it.id); bad++; }
+  if (!Number.isInteger(it.trialDays) || it.trialDays < 0) { console.error("trialDays 應為非負整數:", it.id); bad++; }
+  if (!(it.checkoutProductId === null || (typeof it.checkoutProductId === "string" && it.checkoutProductId))) { console.error("checkoutProductId 應為 null 或字串:", it.id); bad++; }
+  if (it.access === "pro" && !it.entitlement) { console.error("pro 項目須填 entitlement 權限代號:", it.id); bad++; }
   if (sitemap && !sitemap.includes("/" + it.href + "<")) { console.error("sitemap 未收錄（重跑 build-seo）:", it.href); bad++; }
 }
 const byCat = {}, byPricing = {};

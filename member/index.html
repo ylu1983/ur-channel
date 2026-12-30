@@ -14,24 +14,47 @@
 <link rel="canonical" href="https://ur-channel.com.cfd/member/">
 <meta property="og:url" content="https://ur-channel.com.cfd/member/">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
+<div class="brandline"><span>URICH 集團</span><a href="http://urich.com.cfd/">URICH 入口</a><a href="../member/">會員方案</a><a href="../contact/">聯絡我們</a></div>
 <header><a class="brand" href="../">ur<b>-</b>channel</a>
 <nav><a href="../">全部目錄</a><a href="../pdf/">PDF 工具</a><a href="../games/">小遊戲</a><a href="../member/">會員</a><a href="../contact/">聯絡我們</a></nav></header>
 <main>
 <section class="banner"><span class="stamp">目前全部免費</span><h1>會員與方案</h1>
-<p class="lede">現在上架的工具與遊戲全部免費、不用註冊登入，打開就能用。這一頁先把未來的方案講清楚，免得之後突然冒出收費讓人措手不及。</p></section>
-<table class="plan">
-<tr><th>方案</th><th>誰能用</th><th>說明</th></tr>
-<tr><td><strong>免費</strong></td><td>所有人，免登入</td><td>目錄上標「免費」的工具與遊戲，功能完整、檔案在本機處理。</td></tr>
-<tr><td><strong>會員</strong>（規劃中）</td><td>註冊登入後</td><td>收藏常用工具、同步紀錄這類需要帳號的功能。尚未開放註冊。</td></tr>
-<tr><td><strong>付費會員</strong>（規劃中）</td><td>付費訂閱後</td><td>之後若有成本較高或進階的工具，會標「付費」或「免費＋付費」，價格與週期會寫在該工具頁，付費前先講明。尚未開始收費。</td></tr>
-</table>
+<p class="lede">現在上架的工具與遊戲全部免費、不用註冊登入，打開就能用。下方是未來三層方案的比較與候補方式；會員與 Pro 尚未開放、不收費、不先扣款。</p></section>
+<h2>方案比較（規劃）</h2>
+<div class="planwrap"><table class="plan">
+<tr><th>項目</th><th>免費</th><th>會員（免費註冊，規劃中）</th><th>Pro（付費訂閱，規劃中）</th></tr>
+<tr><td>基本工具與遊戲</td><td class="yes">完整可用，免登入</td><td class="yes">完整可用</td><td class="yes">完整可用</td></tr>
+<tr><td>檔案處理</td><td>本機處理、不上傳</td><td>本機處理、不上傳</td><td>本機優先；需伺服器運算的進階功能會先講明</td></tr>
+<tr><td>收藏與最近使用</td><td class="no">—</td><td class="yes">收藏、最近使用、偏好同步</td><td class="yes">同會員</td></tr>
+<tr><td>批次與進階功能</td><td class="no">—</td><td class="no">—</td><td class="yes">批次處理、較高額度、進階格式與範本（逐項標示）</td></tr>
+<tr><td>價格</td><td>NT$0</td><td>NT$0</td><td>尚未定價；開放前在本頁公布價格、週期與退費方式</td></tr>
+<tr><td>目前狀態</td><td class="yes">已開放</td><td>候補中，尚未開放註冊</td><td>候補中，尚未開始收費</td></tr>
+</table></div>
+<p>已經免費的工具不會偷偷改成收費。第一批付費功能會是新增價值（例如批次、進階格式），目錄與工具頁會標「付費」或「免費＋付費」及價格狀態。</p>
+<section class="waitbox" aria-labelledby="wait-h">
+<h2 id="wait-h" style="margin-top:0">會員開放候補</h2>
+<p>本站目前沒有帳號系統、不收集候補名單。選你有興趣的方案，按下後會開啟你的郵件程式寄到 <a href="mailto:capitalur@gmail.com">capitalur@gmail.com</a>；信寄出前你可以檢查與修改，我們只用來通知開放消息。</p>
+<label for="planpick">我想候補</label>
+<select id="planpick"><option value="免費會員">免費會員（收藏與同步）</option><option value="Pro 付費方案">Pro 付費方案（批次與進階功能）</option><option value="兩者都通知">兩者都通知</option></select>
+<button type="button" id="waitbtn">用郵件加入候補</button>
+<p class="msg" id="waitmsg" hidden>已開啟郵件程式；如果沒有反應，請直接寫信到 capitalur@gmail.com，主旨寫「ur-channel 會員候補」。</p>
+</section>
 <h2>先講明的三件事</h2>
 <ul class="plain">
 <li>已經免費的工具不會偷偷改成收費；新上架的付費工具會在目錄與工具頁標示清楚。</li>
 <li>免費工具的檔案一樣在本機處理、不上傳，登入與否不影響這一點。</li>
-<li>會員與收費開放前，這一頁會先更新方案、價格與退費方式，不會先扣款再補說明。</li>
+<li>會員與收費開放前，<a href="../terms/">使用條款</a>與<a href="../privacy/">隱私政策</a>會先定版，並公布退費方式，不會先扣款再補說明。</li>
 </ul>
-<p>想先知道會員開放消息，或有想要的進階工具，<a href="../contact/">寫信給我們</a>。</p>
 </main>
-<footer>ur-channel｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。　<a href="../contact/">聯絡我們</a></footer>
+<script>
+document.getElementById("waitbtn").addEventListener("click",function(){
+  var plan=document.getElementById("planpick").value;
+  var subject=encodeURIComponent("ur-channel 會員候補："+plan);
+  var body=encodeURIComponent("我想候補 ur-channel 的「"+plan+"」，開放時請通知我。
+（這封信由我自己的郵件程式寄出）");
+  document.getElementById("waitmsg").hidden=false;
+  window.location.href="mailto:capitalur@gmail.com?subject="+subject+"&body="+body;
+});
+</script>
+<footer>ur-channel（URICH 集團）｜工具在你的瀏覽器本機處理，檔案不上傳、不需註冊。<br><a href="http://urich.com.cfd/">URICH 入口</a><a href="../member/">會員方案</a><a href="../terms/">使用條款（草案）</a><a href="../privacy/">隱私政策（草案）</a><a href="../contact/">聯絡我們</a></footer>
 </body></html>

@@ -23,6 +23,8 @@ const staticPages = [
   { path: "", file: "index.html", priority: "1.0", changefreq: "daily" },
   { path: "member/", file: "member/index.html", priority: "0.5", changefreq: "monthly" },
   { path: "contact/", file: "contact/index.html", priority: "0.5", changefreq: "monthly" },
+  { path: "terms/", file: "terms/index.html", priority: "0.3", changefreq: "monthly" },
+  { path: "privacy/", file: "privacy/index.html", priority: "0.3", changefreq: "monthly" },
 ];
 const catsWithItems = new Set(catalog.items.map(i => i.cat));
 for (const c of catalog.categories) {

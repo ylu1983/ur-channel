@@ -1,4 +1,4 @@
-# ur-channel 第三版（靜態站，GitHub Pages）
+# ur-channel（靜態站，GitHub Pages）
 
 純靜態 HTML/CSS/JS，無建置步驟、不用 Astro。正式站 https://ur-channel.com.cfd/ ，repo ylu1983/ur-channel（GitHub Pages，CNAME 保留）。
 
@@ -32,3 +32,10 @@
 - sitemap：`node scripts/build-seo.mjs` 產 sitemap.xml（11 頁）＋robots.txt Sitemap 行。正式網域 https://ur-channel.com.cfd 已填 catalog site.baseUrl 並重跑 build-seo，canonical/og:url/絕對 og:image 已寫入
 - check-catalog 新增驗證：pricing/access/price 合法性、付費必有 price、pro 不能 free、href 不重複、sitemap 有收錄每項
 - 驗證：check-catalog 通過（6 項全 free）、JSON-LD 全可解析、內部連結全通、本機伺服器各頁與 sitemap/robots/og/favicon 皆 200、正式網域模式在副本實測 canonical 注入正常；avoid-ai-design 掃描 16 檔 0 findings，exit 0
+
+## 品牌互連／會員比較候補／預留欄位（2026-12-30，未 push，等確認）
+- 全站頁首品牌列＋頁尾互連 URICH 入口（http://urich.com.cfd/）、會員方案、條款/隱私草案、聯絡我們；首頁標明 ur-channel 是 URICH 集團工具站
+- `/member/` 改三層方案比較表（免費／免費會員／Pro，含價格與狀態列）＋候補：選方案後以 mailto 開啟使用者郵件程式寄 capitalur@gmail.com，本站不收集名單、無假登入；現 6 項維持免費
+- catalog 每筆新增預留欄位 icon/hot/status(live/beta/coming_soon)/entitlement/limits{free,member,pro}/trialDays/checkoutProductId，check-catalog 全驗（pro 須填 entitlement）；目錄列顯示 SVG 圖示（非 emoji）與「熱門推薦」編輯標記（非使用量統計，PDF 合併/圖片轉 PDF/貪食蛇），排序新增「熱門推薦」，搜尋吃「熱門」
+- 新增 `/terms/` 使用條款（草案，含退費原則）與 `/privacy/` 隱私政策（草案），頁面明示未定版生效；build-seo 已收錄 sitemap
+- 真正會員/收費仍須後端（帳號、金流 webhook、權限檢查），前端欄位只是標示

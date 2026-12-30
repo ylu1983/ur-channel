@@ -64,3 +64,16 @@ canvas.game{display:block;margin:0 auto;background:#141412;max-width:100%;touch-
 table.plan{width:100%;border-collapse:collapse;margin:18px 0}
 table.plan th,table.plan td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 table.plan th{background:#f2f2f2}
+
+/* 品牌互連 / 圖示熱門 / 方案比較與候補 */
+.brandline{border-bottom:1px solid var(--line);padding:7px 20px;font-size:13px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.brandline a{color:var(--ink);font-weight:700;text-decoration:none}.brandline a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{margin-right:14px}
+.ic{width:22px;height:22px;vertical-align:-4px;margin-right:9px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+.tag.hot{color:#fff;background:var(--sig);border-color:var(--sig);font-weight:700}
+table.plan td.yes{font-weight:700}table.plan td.no{color:var(--mut)}
+.planwrap{overflow-x:auto}.planwrap table{min-width:620px}
+.waitbox{border:2px solid var(--ink);padding:20px;margin:26px 0}
+.waitbox label{display:block;font-weight:700;margin:0 0 8px}
+.waitbox select{padding:10px;font-size:16px;border:1.5px solid var(--ink);background:#fff;font-family:inherit;margin-right:10px}
+.draft{border:1.5px dashed var(--sig);color:var(--sig);padding:8px 14px;font-weight:700;margin:18px 0}

@@ -6,7 +6,12 @@
    <script src="../../assets/catalog.js"></script>（相關推薦自動產生，不用手寫）
 4. 在 assets/catalog.js 的 items 加一筆：
    {id:"image-resize", title:"圖片縮放", desc:"一句話說明", href:"image/resize/", cat:"image",
-    type:"tool", featured:0, added:"YYYY-MM-DD", tags:["縮放"], keywords:"resize 英文別名"}
+    type:"tool", pricing:"free", access:"public", price:null,
+    icon:"image", hot:false, status:"live", entitlement:null,
+    limits:{free:null,member:null,pro:null}, trialDays:0, checkoutProductId:null,
+    featured:0, added:"YYYY-MM-DD", tags:["縮放"], keywords:"resize 英文別名"}
+   icon 代號：merge/split/image/snake/memory/reaction/generic（新圖示先在 catalog.js ICONS 加 SVG）
+   hot:true 顯示「熱門推薦」編輯標記（非使用量統計）；status: live/beta/coming_soon
    首頁、分類篩選、搜尋、相關推薦會自動出現，不用改其他頁。
 5. 跑 node scripts/check-catalog.mjs，通過再打包/部署。
 6. 免費/付費/會員欄位（catalog 每筆必填）：pricing:"free"|"freemium"|"paid"、
@@ -15,3 +20,4 @@
    注意：前端欄位只是標示，登入/金流/權限必須在後端驗，不能只靠 catalog 擋。
 7. SEO：新頁 head 照現有頁面帶 title/description/OG/Twitter/JSON-LD/favicon；
    跑 node scripts/build-seo.mjs 更新 sitemap（正式網域定案後帶網域參數重跑寫 canonical）。
+8. 頁首品牌列與頁尾固定含 URICH 入口（http://urich.com.cfd/）、會員方案、使用條款/隱私（草案）、聯絡我們，複製頁面時不要刪。
