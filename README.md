@@ -39,3 +39,12 @@
 - catalog 每筆新增預留欄位 icon/hot/status(live/beta/coming_soon)/entitlement/limits{free,member,pro}/trialDays/checkoutProductId，check-catalog 全驗（pro 須填 entitlement）；目錄列顯示 SVG 圖示（非 emoji）與「熱門推薦」編輯標記（非使用量統計，PDF 合併/圖片轉 PDF/貪食蛇），排序新增「熱門推薦」，搜尋吃「熱門」
 - 新增 `/terms/` 使用條款（草案，含退費原則）與 `/privacy/` 隱私政策（草案），頁面明示未定版生效；build-seo 已收錄 sitemap
 - 真正會員/收費仍須後端（帳號、金流 webhook、權限檢查），前端欄位只是標示
+
+
+## 四站統一導覽與數字條（2026-12-30）
+
+全站頁首依序連結 URICH、UR Capital、ur-channel、ur-ai；數字條為「每日日報／每週週報／YouTube 日更／免費工具免註冊」，不放未核實數字。
+
+## 首頁站級 FAQ（2026-12-31，本機完成、未 push）
+- 首頁目錄下方新增 6 題站級 FAQ：站台定位、註冊/付費、檔案不上傳、手機使用、找不到工具、遊戲紀錄儲存；用原生 `details/summary`，無需 JavaScript 也可展開
+- 同步加入 FAQPage JSON-LD，問答文字與頁面可見內容一致；會員/Pro 明示規劃中未開放、不先扣款，現有項目維持免費

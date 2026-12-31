@@ -77,3 +77,19 @@ table.plan td.yes{font-weight:700}table.plan td.no{color:var(--mut)}
 .waitbox label{display:block;font-weight:700;margin:0 0 8px}
 .waitbox select{padding:10px;font-size:16px;border:1.5px solid var(--ink);background:#fff;font-family:inherit;margin-right:10px}
 .draft{border:1.5px dashed var(--sig);color:var(--sig);padding:8px 14px;font-weight:700;margin:18px 0}
+
+/* 四站統一導覽列＋數字條 */
+.sitenav{border-bottom:1px solid var(--line);padding:9px 20px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:14px}
+.sitenav a{color:var(--mut);font-weight:700;text-decoration:none}.sitenav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sitenav a[aria-current="page"]{color:var(--sig);border-bottom:2px solid var(--sig);padding-bottom:2px}
+.numberbar{background:var(--ink);color:#fff;padding:7px 20px;display:flex;gap:0;flex-wrap:wrap;font-size:13px;font-weight:700;letter-spacing:.04em}
+.numberbar span{padding:0 16px;border-right:1px solid #555}.numberbar span:first-child{padding-left:0}.numberbar span:last-child{border-right:0}
+@media(max-width:560px){.sitenav{gap:14px;padding:9px 14px}.numberbar{padding:7px 14px}.numberbar span{padding:0 9px}.numberbar span:first-child{padding-left:0}}
+
+/* 首頁站級 FAQ */
+.faq{margin-top:44px;border-top:2px solid var(--ink)}
+.faq h2{margin:22px 0 6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:15px 2px;font-size:17px;font-weight:700}
+.faq summary:hover{text-decoration:underline;text-underline-offset:4px}
+.faq details p{margin:0 0 16px;color:var(--mut);max-width:720px}
